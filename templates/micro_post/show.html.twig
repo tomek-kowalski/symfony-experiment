@@ -2,15 +2,12 @@
 
 {% block title %}Post {{post.title}}{% endblock %}
 
+{% block bread %}
+→ Post
+{% endblock %}
+
 {% block body %}
 
-<div>
-<b>
-        <div>
-            <a href="{{ path('app_micro_post_show', { post: post.id }) }}">{{post.title}}</a>
-        </div>
-        {# {{ include('hello/_message.html.twig', {message: message}) }} #}
-</b>
-</div>
+{{ include('micro_post/_post.html.twig', { post: post }) }}
 
 {% endblock %}

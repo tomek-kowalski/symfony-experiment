@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\MicroPostRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: MicroPostRepository::class)]
 class MicroPost
@@ -11,13 +12,27 @@ class MicroPost
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
-    private ?int $id = null;
+    private $id;
 
     #[ORM\Column(length: 255)]
-    private ?string $title = null;
+    #[Assert\NotBlank(message: 'Title cannot be empty')]
+    #[Assert\Length(
+        min: 5,
+        max: 255,
+        minMessage: 'Title is too short. Minimum {{ limit }} characters.',
+        maxMessage: 'Title is too long. Maximum {{ limit }} characters.'
+    )]
+    private $title;
 
     #[ORM\Column(length: 500)]
-    private ?string $text = null;
+    #[Assert\NotBlank(message: 'Text cannot be empty')]
+    #[Assert\Length(
+        min: 5,
+        max: 500,
+        minMessage: 'Text is too short. Minimum {{ limit }} characters.',
+        maxMessage: 'Text is too long. Maximum {{ limit }} characters.'
+    )]
+    private $text;
 
     #[ORM\Column]
     private ?\DateTime $created = null;

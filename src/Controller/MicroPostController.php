@@ -58,11 +58,7 @@ final class MicroPostController extends AbstractController
     public function edit(MicroPost $post, Request $request, MicroPostRepository $posts): Response
     {
 
-    $form = $this->createForm(MicroPostType::class, $post)
-        ->add('title')
-        ->add('text')
-        //->add('submit', SubmitType::class, ['label'=> 'Save'])
-        ->getForm();
+    $form = $this->createForm(MicroPostType::class, $post);
 
     $form->handleRequest($request);
 
